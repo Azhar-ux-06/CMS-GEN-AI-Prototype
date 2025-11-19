@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Innovate 360: Internal Campaign Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <!-- Using Inter font for a professional look -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+        }
+        .main-container {
+            max-width: 1200px;
+        }
+        /* Custom class for the sleek button effect (Amber Glow) */
+        .genai-btn {
+            background-color: #fbbf24; /* amber-400 */
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+        }
+        .genai-btn:hover {
+            background-color: #f59e0b; /* amber-500 */
+            transform: translateY(-2px); /* Slight lift */
+            /* Custom shadow for "glow" effect */
+            box-shadow: 0 10px 15px -3px rgba(245, 158, 11, 0.3), 0 4px 6px -4px rgba(245, 158, 11, 0.2);
+        }
+        /* Sleek card hover effect (Lift and Deepen Shadow) */
+        .sleek-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .sleek-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Main Application Container -->
+    <div id="app" class="main-container mx-auto p-4 md:p-8">
+
+        <!-- Header and Branding -->
+        <header class="bg-white shadow-xl rounded-xl p-4 mb-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <h1 class="text-3xl font-extrabold text-slate-800 flex items-center">
+                    <svg class="w-8 h-8 mr-2 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    Innovate 360 Hub
+                </h1>
+                <div class="text-sm text-gray-500 mt-2 md:mt-0">
+                    Marketing, Brand, and Communications Team
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Grid (CMS/SharePoint Style) -->
+        <main class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+            <!-- Primary Content Column (Announcements & Main Story) -->
+            <section class="lg:col-span-2 space-y-8">
+                
+                <!-- Main Campaign Banner/Announcement (Deep Slate Color) -->
+                <div class="bg-slate-900 text-white p-8 rounded-2xl shadow-2xl">
+                    <h2 class="text-3xl font-bold mb-2">Drive the Change: Digital Transformation Launch</h2>
+                    <p class="text-slate-300">Our Q4 initiative is live! This hub is your central resource for materials, success stories, and reporting. Join the movement.</p>
+                </div>
+
+                <!-- Visual Communication Showcase (Canva-Designed Infographic Simulation) -->
+                <div class="bg-white p-6 rounded-xl shadow-lg sleek-card">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2">Visual Communication Showcase (Canva Integration Point)</h3>
+                    <!-- Simulated Infographic Layout -->
+                    <div class="p-6 bg-slate-50 rounded-lg border border-slate-200">
+                        <h4 class="text-2xl font-extrabold text-slate-900 mb-5 text-center">Digital Transformation Impact Snapshot (Canva Asset)</h4>
+                        <div class="grid grid-cols-3 gap-4">
+                            
+                            <!-- KPI 1 -->
+                            <div class="p-4 bg-white border-b-4 border-amber-500 rounded-lg shadow-md flex flex-col items-center">
+                                <span class="text-4xl font-extrabold text-amber-500">85%</span>
+                                <span class="text-sm text-gray-600 mt-1 text-center">Program Adoption</span>
+                            </div>
+
+                            <!-- KPI 2 -->
+                            <div class="p-4 bg-white border-b-4 border-green-500 rounded-lg shadow-md flex flex-col items-center">
+                                <span class="text-4xl font-extrabold text-green-500">15%</span>
+                                <span class="text-sm text-gray-600 mt-1 text-center">Productivity Boost</span>
+                            </div>
+
+                            <!-- KPI 3 -->
+                            <div class="p-4 bg-white border-b-4 border-slate-500 rounded-lg shadow-md flex flex-col items-center">
+                                <span class="text-4xl font-extrabold text-slate-500">1,200</span>
+                                <span class="text-sm text-gray-600 mt-1 text-center">Employees Trained</span>
+                            </div>
+                        </div>
+                        <p class="text-xs italic text-center text-gray-400 mt-4">This simulates a high-quality, professional visual asset created using tools like Canva for internal deployment.</p>
+                    </div>
+                </div>
+
+                <!-- Metrics Placeholder (Reporting Visualisation) (Sleek Card with Chart.js) -->
+                <div class="bg-white p-6 rounded-xl shadow-lg sleek-card">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2">Weekly Campaign Engagement Report</h3>
+                    <div class="relative h-64">
+                        <canvas id="engagementChart"></canvas>
+                    </div>
+                    <div class="mt-4 text-center">
+                        <p class="text-sm text-gray-600">This data demonstrates a trend in successful campaign adoption over the last four weeks.</p>
+                    </div>
+                </div>
+
+                <!-- Recent Announcements Card (Sleek Card) -->
+                <div class="bg-white p-6 rounded-xl shadow-lg sleek-card">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2">Latest Internal Communications</h3>
+                    <ul class="space-y-4">
+                        <li class="border-l-4 border-amber-500 pl-3">
+                            <p class="font-medium text-gray-700">New Training Modules Released</p>
+                            <p class="text-sm text-gray-500">Check the Resources tab for mandatory AI upskilling courses. (1 day ago)</p>
+                        </li>
+                        <li class="border-l-4 border-green-500 pl-3">
+                            <p class="font-medium text-gray-700">Q3 Progress Report Now Available</p>
+                            <p class="text-sm text-gray-500">Review our fantastic results and key learnings from the last quarter. (3 days ago)</p>
+                        </li>
+                    </ul>
+                </div>
+
+
+            </section>
+
+            <!-- Sidebar (Tools and Resources) -->
+            <aside class="space-y-8">
+
+                <!-- GenAI Content Ideator Tool (The advanced feature with Amber accent) -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-amber-500 sleek-card">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">GenAI Content Ideator</h3>
+                    <p class="text-sm text-gray-600 mb-4">Rapidly **ideate** structured, short-format messages for internal campaigns.</p>
+                    
+                    <label for="topicInput" class="block text-sm font-medium text-gray-700 mb-1">Enter Campaign Topic:</label>
+                    <input type="text" id="topicInput" placeholder="e.g., Q4 Training Completion" class="w-full p-2 border border-gray-300 rounded-md mb-4 focus:ring-amber-500 focus:border-amber-500">
+                    
+                    <button id="generateBtn" onclick="generateContent()" class="w-full text-slate-900 font-bold py-3 rounded-lg flex items-center justify-center genai-btn">
+                        <svg id="loaderIcon" class="animate-spin -ml-1 mr-3 h-5 w-5 text-slate-800 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                        <span id="btnText">Generate Message</span>
+                    </button>
+
+                    <div id="resultBox" class="mt-5 p-4 bg-amber-50 rounded-lg border border-amber-200 min-h-20 hidden">
+                        <p class="text-sm font-semibold text-amber-700 mb-2">Drafted Headline:</p>
+                        <p id="generatedHeadline" class="text-gray-800 font-bold mb-3"></p>
+                        <p class="text-sm font-semibold text-amber-700 mb-2">Drafted Body (Short-Format):</p>
+                        <p id="generatedBody" class="text-gray-800 italic"></p>
+                    </div>
+                    <p id="errorMsg" class="mt-2 text-xs text-red-500 hidden">Error: Could not fetch content.</p>
+                </div>
+
+                <!-- Content Scheduling Card (CMS Workflow) -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-slate-500 sleek-card">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Content Scheduler Mockup</h3>
+                    <p class="text-sm text-gray-600 mb-4">Simulate **campaign execution** and planning by scheduling a new announcement.</p>
+                    
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Title:</label>
+                    <input type="text" placeholder="Success Story Highlight" class="w-full p-2 border border-gray-300 rounded-md mb-3">
+                    
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Publish Date:</label>
+                    <input type="date" value="2025-12-01" class="w-full p-2 border border-gray-300 rounded-md mb-4">
+                    
+                    <button onclick="scheduleContent()" class="w-full bg-slate-600 text-white font-semibold py-2 rounded-lg hover:bg-slate-700 transition duration-300">
+                        Schedule Announcement
+                    </button>
+                    <p id="scheduleMsg" class="mt-3 text-sm text-center text-green-600 hidden">Content Scheduled for Dec 1!</p>
+                </div>
+                
+                <!-- Quick Links Card (Sleek Card) -->
+                <div class="bg-white p-6 rounded-xl shadow-lg sleek-card">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2">Campaign Resources</h3>
+                    <ul class="space-y-2 text-slate-800 font-medium">
+                        <li><a href="#" class="hover:text-amber-600 transition duration-150">Brand Guidelines (Canva templates)</a></li>
+                        <li><a href="#" class="hover:text-amber-600 transition duration-150">Q4 Success Story Submission Form</a></li>
+                        <li><a href="#" class="hover:text-amber-600 transition duration-150">SharePoint Assets Folder</a></li>
+                        <li><a href="#" class="hover:text-amber-600 transition duration-150">Team Contact Directory</a></li>
+                    </ul>
+                </div>
+
+            </aside>
+        </main>
+    </div>
+
+    <script>
+        // --- SIMULATION MODE ---
+        // This function simulates the expected behavior of a successful Gemini API call
+        // It guarantees the project works perfectly for demonstration purposes.
+        async function generateContent() {
+            const topicInput = document.getElementById('topicInput');
+            const generatedHeadline = document.getElementById('generatedHeadline');
+            const generatedBody = document.getElementById('generatedBody');
+            const resultBox = document.getElementById('resultBox');
+            const btn = document.getElementById('generateBtn');
+            const btnText = document.getElementById('btnText');
+            const loader = document.getElementById('loaderIcon');
+            const errorMsg = document.getElementById('errorMsg');
+
+            const userQuery = topicInput.value.trim();
+
+            if (!userQuery) {
+                generatedHeadline.textContent = "Please enter a topic.";
+                generatedBody.textContent = "The ideator needs a topic to generate content.";
+                resultBox.classList.remove('hidden');
+                return;
+            }
+
+            // UI feedback for loading state
+            btnText.textContent = 'Generating...';
+            btn.disabled = true;
+            loader.classList.remove('hidden');
+            resultBox.classList.add('hidden');
+            errorMsg.classList.add('hidden');
+
+            // --- SIMULATED RESPONSE LOGIC ---
+            // Define sample responses based on keywords for a realistic feel
+            const sampleResponses = [
+                { headline: "Ready for the Q4 Transformation?", body: "Your guide to the biggest digital changes is here! Check out the new modules." },
+                { headline: "Our Innovation Goal Reached!", body: "Thanks to your efforts, we've hit our Q4 targets. Read the full success story now." },
+                { headline: "New AI Training Now Live!", body: "Upskill today! Mandatory modules are available in the learning management system." }
+            ];
+
+            // Choose a response based on the input or cycle through them
+            let response;
+            if (userQuery.toLowerCase().includes('training')) {
+                response = sampleResponses[2];
+            } else if (userQuery.toLowerCase().includes('success')) {
+                response = sampleResponses[1];
+            } else {
+                // Cycle through responses randomly for general topics
+                const index = Math.floor(Math.random() * sampleResponses.length);
+                response = sampleResponses[index];
+            }
+
+            // Simulate Network Delay (2 seconds)
+            await new Promise(resolve => setTimeout(resolve, 2000));
+            
+            // --- END SIMULATED RESPONSE LOGIC ---
+
+            // Output the simulated result
+            generatedHeadline.textContent = response.headline;
+            generatedBody.textContent = response.body;
+            topicInput.value = ''; // Clear input on success
+            resultBox.classList.remove('hidden');
+
+            // Reset UI state
+            btnText.textContent = 'Generate Message';
+            btn.disabled = false;
+            loader.classList.add('hidden');
+        }
+
+        // Initialize Chart.js
+        function initializeChart() {
+            const ctx = document.getElementById('engagementChart').getContext('2d');
+
+            // Create a gradient for a more "luxurious" fill effect
+            const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+            gradient.addColorStop(0, 'rgba(245, 158, 11, 0.4)'); // Amber-500 at top
+            gradient.addColorStop(1, 'rgba(245, 158, 11, 0.0)'); // Transparent at bottom
+
+            const data = {
+                labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                datasets: [{
+                    label: 'Engagement Rate (%)',
+                    data: [45, 60, 55, 75], // Sample data
+                    borderColor: '#f59e0b', // Amber
+                    borderWidth: 3,
+                    backgroundColor: gradient, // Use the gradient fill
+                    tension: 0.4,
+                    fill: true,
+                    pointRadius: 5,
+                    pointBackgroundColor: '#f59e0b',
+                    pointHoverRadius: 7,
+                }]
+            };
+            const config = {
+                type: 'line',
+                data: data,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: { display: true, text: 'Rate (%)', font: { weight: 'bold' } }
+                        }
+                    }
+                }
+            };
+            new Chart(ctx, config);
+        }
+
+        // Mock function for content scheduling
+        function scheduleContent() {
+            const msg = document.getElementById('scheduleMsg');
+            msg.classList.remove('hidden');
+            setTimeout(() => { msg.classList.add('hidden'); }, 3000);
+        }
+
+        document.addEventListener('DOMContentLoaded', initializeChart);
+    </script>
+</body>
+</html>
